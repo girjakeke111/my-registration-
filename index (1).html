@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Registration Page</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #e9ecef; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .register-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.1); 
+            width: 400px; 
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+        .input-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; color: #555; }
+        
+        /* Inputs aur Textarea dono ke liye style */
+        input, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+        
+        textarea { height: 80px; resize: none; } /* Address ke liye fix height */
+
+        .btn { 
+            width: 100%; 
+            padding: 12px; 
+            background: #28a745; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover { background: #218838; }
+        #msg { text-align: center; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <h2>Free Laptop Yojana</h2>
+        <form id="regForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Mithilesh Kumar" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="example@mail.com" required>
+            </div>
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" placeholder="10 Digits Number" pattern="[0-9]{10}" required title="Please enter a valid 10-digit mobile number">
+            </div>
+            <div class="input-group">
+                <label>Address</label>
+                <textarea id="address" placeholder="Apna pura address likhein..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Register Now</button>
+        </form>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Sabhi values ko variables mein store karna
+            const name = document.getElementById('name').value;
+            const mobile = document.getElementById('mobile').value;
+            const address = document.getElementById('address').value;
+
+            // Simple validation check (waise HTML5 handle kar raha hai, par JS se control karna behtar hai)
+            if(mobile.length !== 10) {
+                alert("Mobile number 10 digits ka hona chahiye!");
+                return;
+            }
+
+            document.getElementById('msg').innerText = "Shukriya " + name + "! Aapka mobile " + mobile + " register ho gaya hai.";
+            document.getElementById('msg').style.color = "#28a745";
+            
+            // Form reset karne ke liye
+            // this.reset(); 
+        });
+    </script>
+</body>
+</html>
